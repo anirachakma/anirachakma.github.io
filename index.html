@@ -50,7 +50,8 @@ section{padding:88px 0;position:relative}
 .brand img{width:40px;height:40px;border-radius:50%;object-fit:cover;object-position:center 22%;border:1px solid rgba(255,255,255,.22)}
 .brand small{display:block;font-family:"JetBrains Mono",monospace;font-size:.6rem;letter-spacing:.3em;text-transform:uppercase;color:var(--gold);font-weight:700}
 .nav-links{display:flex;gap:4px;margin-left:auto;flex-wrap:wrap;justify-content:flex-end}
-.nav-links a{text-decoration:none;color:var(--muted);font-size:.88rem;font-weight:600;padding:10px 12px;border-radius:10px;transition:color .25s,background .25s,box-shadow .25s}
+.nav-links a{text-decoration:none;color:var(--muted);font-size:.84rem;font-weight:600;padding:10px 9px;border-radius:10px;white-space:nowrap;transition:color .25s,background .25s,box-shadow .25s}
+section[id],.mind-history{scroll-margin-top:84px}
 .nav-links a:hover{color:var(--teal2);background:rgba(59,206,188,.08);box-shadow:inset 0 0 0 1px rgba(59,206,188,.25)}
 .nav-cta{margin-left:8px;background:linear-gradient(120deg,var(--gold2),var(--gold));color:#241a08!important;font-weight:800;clip-path:var(--cut);box-shadow:var(--glow-gold)}
 @media(max-width:860px){.nav-links a:not(.nav-cta){display:none}}
@@ -271,6 +272,73 @@ section{padding:88px 0;position:relative}
   .mind-core,.mind-orbit,.mind-orbit.rev,.mind-flow i,.mind-orb-chip,.mind-swap{animation:none}
   .mind-ring.go{animation:none}
 }
+
+/* citta history — every real update, newest first, auto-updating */
+.mind-history{margin-top:18px}
+.hist-head{display:flex;align-items:flex-start;justify-content:space-between;gap:16px;flex-wrap:wrap}
+.hist-head h3{margin-bottom:6px}
+.hist-count{font-family:"JetBrains Mono",monospace;font-size:.72rem;font-weight:700;letter-spacing:.1em;text-transform:uppercase;color:var(--gold2);
+  border:1px solid var(--line-gold);border-radius:999px;padding:8px 14px;background:rgba(232,201,135,.07);white-space:nowrap}
+.hist-status{color:var(--muted);font-size:.92rem;max-width:78ch}
+.hist-status b{color:var(--teal2)}
+.hist-filters{display:grid;grid-template-columns:1.6fr 1fr 1fr auto auto;gap:10px;margin:18px 0 8px;align-items:end}
+.hist-filters label{display:grid;gap:6px;font-family:"JetBrains Mono",monospace;font-size:.62rem;font-weight:700;letter-spacing:.18em;text-transform:uppercase;color:var(--faint)}
+.hist-filters input,.hist-filters select{width:100%;min-height:46px;border:1px solid var(--line);border-radius:10px;
+  background:rgba(4,12,20,.78);color:var(--ink);padding:10px 13px;font-size:.92rem;color-scheme:dark}
+.hist-filters input:focus,.hist-filters select:focus{outline:2px solid var(--teal);outline-offset:1px;box-shadow:var(--glow-teal)}
+.hist-clear,.hist-more,.hist-live-btn{font-family:"JetBrains Mono",monospace;font-size:.76rem;font-weight:700;color:var(--teal2);
+  border:1px solid var(--line);background:rgba(59,206,188,.07);clip-path:var(--cut);padding:12px 18px;min-height:46px}
+.hist-clear:hover,.hist-more:hover,.hist-live-btn:hover{box-shadow:var(--glow-teal)}
+.hist-new{width:100%;margin:12px 0 4px;font-family:"JetBrains Mono",monospace;font-size:.8rem;font-weight:700;color:#241a08;
+  background:linear-gradient(120deg,var(--gold2),var(--gold));border:0;clip-path:var(--cut);padding:13px 18px;box-shadow:var(--glow-gold)}
+.hist-list{list-style:none;margin:14px 0 0;padding:4px 8px 4px 0;max-height:620px;overflow-y:auto;overscroll-behavior:contain;
+  scrollbar-width:thin;scrollbar-color:rgba(59,206,188,.5) transparent}
+.hist-list::-webkit-scrollbar{width:8px}
+.hist-list::-webkit-scrollbar-thumb{background:rgba(59,206,188,.4);border-radius:8px}
+.hist-item{position:relative;padding:0 0 14px 30px}
+.hist-item::before{content:"";position:absolute;left:8px;top:22px;bottom:-4px;width:2px;
+  background:linear-gradient(180deg,rgba(59,206,188,.55),rgba(232,201,135,.18))}
+.hist-item:last-child::before{display:none}
+.hist-item::after{content:"";position:absolute;left:1px;top:16px;width:16px;height:16px;border-radius:50%;
+  background:#06121f;border:2px solid var(--teal);box-shadow:0 0 12px rgba(59,206,188,.6)}
+.hist-item.vedana-somanassa::after{border-color:var(--gold);box-shadow:0 0 12px rgba(232,201,135,.65)}
+.hist-item.vedana-domanassa::after{border-color:#e88a6b;box-shadow:0 0 12px rgba(232,138,107,.65)}
+.hist-entry{display:block;width:100%;text-align:left;color:var(--ink);cursor:pointer;
+  background:rgba(4,12,20,.55);border:1px solid var(--line2);border-radius:14px;padding:16px 18px;
+  transition:border-color .25s,background .25s,box-shadow .25s}
+.hist-entry:hover,.hist-entry:focus-visible{border-color:var(--line);background:rgba(59,206,188,.06);outline:none}
+.hist-entry.selected{border-color:var(--line-gold);background:rgba(232,201,135,.08);box-shadow:0 0 20px rgba(232,201,135,.16)}
+.hist-entry.newest{border-color:rgba(55,224,139,.45)}
+.hist-when{display:flex;flex-wrap:wrap;gap:6px 14px;align-items:baseline;font-family:"JetBrains Mono",monospace;font-size:.72rem;color:var(--faint)}
+.hist-when .ago{color:var(--gold);font-weight:700}
+.hist-when .live-tag{color:#37e08b;font-weight:700;letter-spacing:.12em;text-transform:uppercase}
+.hist-citta{display:block;font-family:"Chakra Petch",sans-serif;font-size:1.16rem;font-weight:700;color:var(--gold2);margin-top:7px;line-height:1.3;word-break:break-word}
+.hist-meaning{display:block;color:var(--teal2);font-size:.9rem;margin-top:2px}
+.hist-rows{display:grid;gap:7px;margin-top:12px}
+.hist-row{display:grid;grid-template-columns:92px 1fr;gap:10px;font-size:.92rem;line-height:1.5}
+.hist-row .k{font-family:"JetBrains Mono",monospace;font-size:.6rem;font-weight:700;letter-spacing:.18em;text-transform:uppercase;color:var(--gold);padding-top:4px}
+.hist-row .v{color:var(--ink);word-break:break-word}
+.hist-meta{display:flex;flex-wrap:wrap;gap:7px;margin-top:13px}
+.hist-meta span{font-family:"JetBrains Mono",monospace;font-size:.68rem;font-weight:600;color:var(--muted);
+  border:1px solid var(--line2);border-radius:999px;padding:5px 11px}
+.hist-cet{display:block;margin-top:9px;color:var(--muted);font-size:.86rem;line-height:1.55;word-break:break-word}
+.hist-cet b{color:var(--teal2);font-family:"JetBrains Mono",monospace;font-size:.72rem;letter-spacing:.06em}
+.hist-empty{color:var(--muted);padding:22px 4px 10px}
+.hist-foot{display:flex;align-items:center;gap:14px;flex-wrap:wrap;margin-top:16px}
+.hist-showing{color:var(--faint);font-family:"JetBrains Mono",monospace;font-size:.74rem}
+.mind-back-live{margin-top:14px}
+[hidden]{display:none!important}
+@media(max-width:900px){.hist-filters{grid-template-columns:1fr 1fr}.hist-filters label:first-child{grid-column:1/-1}}
+@media(max-width:560px){
+  .hist-filters{grid-template-columns:1fr}
+  .hist-list{max-height:560px;padding-right:2px}
+  .hist-item{padding-left:24px}
+  .hist-entry{padding:14px 14px}
+  .hist-row{grid-template-columns:1fr;gap:1px}
+  .hist-row .k{padding-top:0}
+  .mind-live{max-width:100%}
+}
+@media(prefers-reduced-motion:reduce){.hist-entry{transition:none}}
 
 /* THE LAST ROSE — our latest trailer, cinematic showcase */
 .rose{padding:96px 0 100px;overflow:hidden;isolation:isolate;
@@ -611,6 +679,7 @@ footer{border-top:1px solid var(--line2);background:rgba(4,11,19,.6);backdrop-fi
     </a>
     <nav class="nav-links" aria-label="Sections">
       <a href="#mind">Mind Process</a>
+      <a href="#citta-history">Citta History</a>
       <a href="#the-last-rose">The Last Rose 🌹</a>
       <a href="#who">Who I am</a>
       <a href="#training">My training</a>
@@ -632,9 +701,9 @@ footer{border-top:1px solid var(--line2);background:rgba(4,11,19,.6);backdrop-fi
         <div>
           <p class="eyebrow">Mind Process · citta-vīthi</p>
           <h2>Watch my mind, <em>moment by moment.</em></h2>
-          <p class="lead">This is how my mind works — and how every mind works. One citta (one moment of consciousness) arises, knows its object with its cetasikas (mental factors), then falls away. The next moment arises from it. When my real feed is available, the updates shown here come from that feed. When the feed is unavailable, what you see is a simulated demonstration of citta-vīthi — not my real live thinking.</p>
+          <p class="lead">This is how my mind works — and how every mind works. One citta (one moment of consciousness) arises, knows its object with its cetasikas (mental factors), then falls away. The next moment arises from it. My real citta updates arrive here automatically — checked every 15 seconds, no reload needed — and my full citta history is below, newest first, so you can see every past moment too. Only when my real feed is unavailable do you see a simulated demonstration of citta-vīthi, clearly labelled — that is not my real live thinking.</p>
         </div>
-        <div class="mind-live"><span class="mind-dot" aria-hidden="true"></span><span id="mindClock">Simulated demonstration</span></div>
+        <div class="mind-live" role="status" aria-label="Live status of my citta feed"><span class="mind-dot" aria-hidden="true"></span><span id="mindClock">Checking my live citta feed…</span></div>
       </div>
 
       <div class="mind-acts" role="group" aria-label="What I am doing — choose a state of my day">
@@ -683,6 +752,7 @@ footer{border-top:1px solid var(--line2);background:rgba(4,11,19,.6);backdrop-fi
             <div class="mind-stat"><div class="k">Cetasikas with it</div><div class="v" id="mindCetCount">—</div></div>
           </div>
           <div class="mind-source" id="mindSource"></div>
+          <button type="button" class="hist-live-btn mind-back-live" id="mindBackLive" hidden>Back to my live citta</button>
         </div>
 
         <div class="mind-panel">
@@ -698,7 +768,45 @@ footer{border-top:1px solid var(--line2);background:rgba(4,11,19,.6);backdrop-fi
         <ul class="mind-stream" id="mindStream" aria-live="off"></ul>
         <div class="mind-foot">
           <button type="button" class="mind-toggle" id="mindToggle" aria-pressed="false">Pause my mind</button>
-          <p class="mind-note"><b>Slowed down so you can see it.</b> In reality, cittas arise and fall away billions of times in a second — far too fast to watch. Here one moment passes every few seconds, in the true Abhidhamma order: bhavaṅga (life-continuum), adverting, seeing or hearing, receiving, investigating, determining, javana (the moments that make kamma), registering — then back to bhavaṅga, until the next object knocks. When my real feed is available, my actual updates — my real thinking, doing and feeling, with the citta and cetasikas arising in me — arrive here from that feed, newest first, refreshing every 15 seconds, and you can tap a recent update to see that moment again. When the feed is unavailable, the process shown is a simulated demonstration of citta-vīthi so you can keep watching how a mind works — it is not my real live thinking.</p>
+          <p class="mind-note"><b>Slowed down so you can see it.</b> In reality, cittas arise and fall away billions of times in a second — far too fast to watch. Here one moment passes every few seconds, in the true Abhidhamma order: bhavaṅga (life-continuum), adverting, seeing or hearing, receiving, investigating, determining, javana (the moments that make kamma), registering — then back to bhavaṅga, until the next object knocks. My actual updates — my real thinking, doing and feeling, with the citta and cetasikas arising in me — arrive here automatically from my real feed, newest first, checked every 15 seconds without any reload, and every one of them stays in my citta history below. Tap any update, recent or old, to see that moment again in the visual above. Only when my real feed is unavailable is the process shown a simulated demonstration of citta-vīthi, clearly labelled — it is not my real live thinking.</p>
+        </div>
+      </div>
+
+      <div class="mind-panel mind-history" id="citta-history">
+        <div class="hist-head">
+          <div>
+            <h3>My citta history — every update, newest first</h3>
+            <p class="hist-status" id="histStatus">Loading my full citta history from my real feed…</p>
+          </div>
+          <span class="hist-count" id="histCount">…</span>
+        </div>
+        <div class="hist-filters" role="search" aria-label="Search and filter my citta history">
+          <label>Search
+            <input type="search" id="histSearch" placeholder="Thinking, doing, feeling, citta, cetasika…" autocomplete="off">
+          </label>
+          <label>Feeling
+            <select id="histFeeling">
+              <option value="">All feelings</option>
+              <option value="somanassa">Pleasant · somanassa</option>
+              <option value="upekkha">Neutral · upekkhā</option>
+              <option value="domanassa">Unpleasant · domanassa</option>
+            </select>
+          </label>
+          <label>Citta
+            <select id="histCitta">
+              <option value="">All cittas</option>
+            </select>
+          </label>
+          <label>Date
+            <input type="date" id="histDate">
+          </label>
+          <button type="button" class="hist-clear" id="histClear">Clear filters</button>
+        </div>
+        <button type="button" class="hist-new" id="histNewBtn" hidden>A new citta just arrived — tap to see it live</button>
+        <ol class="hist-list" id="histList" aria-label="My citta history, newest first. Tap an entry to see that moment in the visual above."></ol>
+        <div class="hist-foot">
+          <button type="button" class="hist-more" id="histMore" hidden>Load more history</button>
+          <span class="hist-showing" id="histShowing"></span>
         </div>
       </div>
     </div>
@@ -2055,6 +2163,8 @@ footer{border-top:1px solid var(--line2);background:rgba(4,11,19,.6);backdrop-fi
 
   var stateKey = "reading", idx = 0, paused = false, timer = null, moments = 0;
   var feedMode = false, lastFeedKey = "";
+  var feedChecked = false, feedAvailable = false, lastPollOk = 0;
+  var viewingHistory = false, selectedKey = "", newArrived = false;
 
   /* vedana wave — a living line whose height and colour follow feeling */
   var wave = el("mindWave"), waveCtx = wave && wave.getContext ? wave.getContext("2d") : null;
@@ -2114,7 +2224,13 @@ footer{border-top:1px solid var(--line2);background:rgba(4,11,19,.6);backdrop-fi
   }
   function clockLabel(){
     if(paused) return "Paused";
-    return (feedMode ? "Live feed · " : "Simulated demonstration · ") + nowTime();
+    if(!feedChecked) return "Checking my live citta feed…";
+    if(feedAvailable){
+      var checked = lastPollOk ? Math.max(0, Math.round((Date.now() - lastPollOk) / 1000)) : 0;
+      return "Live · auto-updates every 15s · checked " +
+        (checked <= 1 ? "just now" : checked + "s ago") + " · " + nowTime();
+    }
+    return "Simulated demonstration — real feed unavailable · " + nowTime();
   }
 
   function renderMoment(m, source, skipStream){
@@ -2204,6 +2320,8 @@ footer{border-top:1px solid var(--line2);background:rgba(4,11,19,.6);backdrop-fi
   actBtns.forEach(function(b){
     b.addEventListener("click", function(){
       feedMode = false;
+      viewingHistory = false; selectedKey = ""; newArrived = false;
+      renderHistory();
       stream.className = "mind-stream";
       streamTitle.textContent = "Simulated citta-vīthi stream — each moment arising, then falling away";
       stream.innerHTML = "";
@@ -2233,20 +2351,55 @@ footer{border-top:1px solid var(--line2);background:rgba(4,11,19,.6);backdrop-fi
     clock.textContent = clockLabel();
   }, 1000);
 
-  /* ---- my real updates, live ----
-     My actual mind updates live in my own database; this panel
-     reads the newest twenty and refreshes every 15 seconds. Each
+  /* ---- my real updates, live + my full citta history ----
+     My actual mind updates live in my own database
+     (public.anira_mind_updates). This panel checks the newest rows
+     every 15 seconds, so a new citta appears by itself, with no
+     reload; and it loads my whole history in pages of 500 rows,
+     newest first, so every past moment stays visible below. Each
      row is one real moment of mine: created_at, thinking, doing,
      feeling, citta, citta_meaning, cetasikas, vedana, process_note.
-     The newest row is my present moment and takes over the panel;
-     the recent ones stream below it, newest first, and tapping one
-     shows that moment again. When the feed cannot be reached, the
-     in-page mind process above keeps flowing — the panel never sits
-     blank or frozen. The key below is a publishable read key, made
+     The newest row is my present moment; tapping any recent or
+     history entry shows that moment again in the visual above.
+     Only when the feed cannot be reached does the clearly labelled
+     simulated demonstration flow instead — never presented as my
+     real thinking. The key below is a publishable read key, made
      to be seen in the page. */
-  var FEED_URL = "https://ubxobdanixtejvykxpxk.supabase.co/rest/v1/anira_mind_updates?select=*&order=created_at.desc&limit=20";
+  var FEED_BASE = "https://ubxobdanixtejvykxpxk.supabase.co/rest/v1/anira_mind_updates?select=*&order=created_at.desc";
   var FEED_KEY = "sb_publishable_M1VRmk-dH8vDFv5oKn1aZg_CREFQ0T3";
   var lastRows = [], lastFeedMoment = null, lastFeedSource = "";
+  var historyRows = [], historyLoaded = false, historyFetching = false, historyFailed = false;
+  var cittaFilterSig = "";
+  var histShown = 30;
+  var histList = el("histList"), histStatus = el("histStatus"), histCount = el("histCount");
+  var histSearch = el("histSearch"), histFeeling = el("histFeeling");
+  var histCitta = el("histCitta"), histDate = el("histDate");
+  var histClear = el("histClear"), histMore = el("histMore");
+  var histShowing = el("histShowing"), histNewBtn = el("histNewBtn");
+  var backLiveBtn = el("mindBackLive");
+
+  function rowKey(u){
+    if(u && u.id !== undefined && u.id !== null && u.id !== "") return "id:" + u.id;
+    return String(u.created_at || "") + "|" + String(u.thinking || "") + "|" + String(u.citta || "");
+  }
+  function fetchFeed(url){
+    var opts = {cache:"no-store", headers:{
+      "apikey": FEED_KEY,
+      "Authorization": "Bearer " + FEED_KEY
+    }};
+    if(window.AbortController){
+      var ctl = new AbortController();
+      opts.signal = ctl.signal;
+      setTimeout(function(){ ctl.abort(); }, 15000);
+    }
+    return fetch(url, opts).then(function(r){
+      if(!r.ok) throw new Error("feed " + r.status);
+      return r.json();
+    }).then(function(rows){
+      if(!Array.isArray(rows)) throw new Error("bad feed");
+      return rows.filter(function(u){ return u && u.created_at; });
+    });
+  }
 
   /* vedana text -> feeling tone. Unpleasant is checked first,
      because the word itself contains "pleasant". */
@@ -2328,7 +2481,7 @@ footer{border-top:1px solid var(--line2);background:rgba(4,11,19,.6);backdrop-fi
       String(u.thinking || ""),
       String(u.doing || ""),
       String(u.feeling || ""),
-      vedanaOf(u.vedana),
+      vedanaOf(u.vedana || u.feeling),
       kindOf(citta),
       cetasikas,
       rootsOf(cetasikas, citta),
@@ -2344,12 +2497,62 @@ footer{border-top:1px solid var(--line2);background:rgba(4,11,19,.6);backdrop-fi
   function showRow(u, isNewest){
     var d = new Date(u.created_at);
     lastFeedMoment = feedMoment(u);
-    lastFeedSource = (isNewest ? "Live feed — my actual present moment" : "Live feed — my actual update") +
-      " · " + d.toLocaleTimeString([], {hour:"numeric", minute:"2-digit"}) +
+    lastFeedSource = (isNewest ? "Live — my actual present moment, auto-updating every 15 seconds"
+                                : "From my citta history — my actual past moment") +
+      " · " + d.toLocaleDateString([], {day:"numeric", month:"short", year:"numeric"}) +
+      ", " + d.toLocaleTimeString([], {hour:"numeric", minute:"2-digit"}) +
       " · " + agoText(d) +
       (u.vedana ? " · vedanā: " + String(u.vedana) : "");
     section.classList.remove("simulated");
     if(!paused) renderMoment(lastFeedMoment, lastFeedSource, true);
+    syncHistoryUI();
+  }
+  function goLive(){
+    if(paused){
+      paused = false;
+      section.classList.remove("paused");
+      toggle.textContent = "Pause my mind";
+      toggle.setAttribute("aria-pressed", "false");
+    }
+    viewingHistory = false; selectedKey = ""; newArrived = false;
+    var newest = historyRows[0] || lastRows[0];
+    if(newest){
+      feedMode = true;
+      lastFeedKey = rowKey(newest);
+      renderFeedStream(lastRows.length ? lastRows : historyRows.slice(0, 20));
+      showRow(newest, true);
+    }
+    syncHistoryUI();
+  }
+  function pickRow(u, scrollUp){
+    if(paused){
+      paused = false;
+      section.classList.remove("paused");
+      toggle.textContent = "Pause my mind";
+      toggle.setAttribute("aria-pressed", "false");
+    }
+    feedMode = true;
+    var newest = historyRows[0] || lastRows[0];
+    var isNewest = !!newest && rowKey(u) === rowKey(newest);
+    viewingHistory = !isNewest;
+    selectedKey = isNewest ? "" : rowKey(u);
+    if(isNewest) newArrived = false;
+    showRow(u, isNewest);
+    renderHistory();
+    if(scrollUp){
+      var grid = section.querySelector(".mind-grid");
+      if(grid) grid.scrollIntoView({behavior: reduced ? "auto" : "smooth", block:"start"});
+    }
+  }
+  function syncHistoryUI(){
+    if(backLiveBtn){
+      backLiveBtn.hidden = !(viewingHistory || newArrived);
+      backLiveBtn.textContent = newArrived
+        ? "A new citta arrived — back to my live citta"
+        : "Back to my live citta";
+    }
+    if(histNewBtn) histNewBtn.hidden = !newArrived;
+    clock.textContent = clockLabel();
   }
   /* recent updates below the panel, newest first; tap one to
      watch that moment again in the panel above */
@@ -2372,7 +2575,7 @@ footer{border-top:1px solid var(--line2);background:rgba(4,11,19,.6);backdrop-fi
       t.appendChild(ago);
       var body = document.createElement("span");
       var dot = document.createElement("span");
-      dot.className = "vdot " + vedanaOf(u.vedana);
+      dot.className = "vdot " + vedanaOf(u.vedana || u.feeling);
       var c = document.createElement("span"); c.className = "c";
       c.textContent = String(u.citta || "citta");
       var desc = document.createElement("span"); desc.className = "d";
@@ -2381,11 +2584,10 @@ footer{border-top:1px solid var(--line2);background:rgba(4,11,19,.6);backdrop-fi
       body.appendChild(dot); body.appendChild(c); body.appendChild(desc);
       li.appendChild(t); li.appendChild(body);
       var pick = function(){
-        feedMode = true;
         Array.prototype.forEach.call(stream.children, function(x){
           x.classList.toggle("now", x === li);
         });
-        showRow(u, i === 0);
+        pickRow(u, false);
       };
       li.addEventListener("click", pick);
       li.addEventListener("keydown", function(e){
@@ -2394,51 +2596,277 @@ footer{border-top:1px solid var(--line2);background:rgba(4,11,19,.6);backdrop-fi
       stream.appendChild(li);
     });
   }
+  /* ---- my full citta history ---- */
+  function mk(tag, cls, text){
+    var n = document.createElement(tag);
+    if(cls) n.className = cls;
+    if(text !== undefined && text !== null) n.textContent = text;
+    return n;
+  }
+  function localDateKey(d){
+    var p = function(n){ return ("0" + n).slice(-2); };
+    return d.getFullYear() + "-" + p(d.getMonth() + 1) + "-" + p(d.getDate());
+  }
+  function mergeHistory(rows){
+    var seen = {};
+    historyRows.forEach(function(u){ seen[rowKey(u)] = 1; });
+    var added = 0;
+    rows.forEach(function(u){
+      if(!seen[rowKey(u)]){ historyRows.push(u); seen[rowKey(u)] = 1; added++; }
+    });
+    historyRows.sort(function(a, b){
+      return new Date(b.created_at) - new Date(a.created_at);
+    });
+    return added;
+  }
+  function populateCittaFilter(){
+    if(!histCitta) return;
+    var current = histCitta.value;
+    var names = [];
+    historyRows.forEach(function(u){
+      var c = String(u.citta || "").trim();
+      if(c && names.indexOf(c) === -1) names.push(c);
+    });
+    names.sort();
+    var sig = names.join("|");
+    if(sig === cittaFilterSig) return; /* never rebuild under the reader's fingers */
+    cittaFilterSig = sig;
+    histCitta.innerHTML = "";
+    var all = mk("option", "", "All cittas"); all.value = "";
+    histCitta.appendChild(all);
+    names.forEach(function(c){
+      var o = mk("option", "", c); o.value = c;
+      histCitta.appendChild(o);
+    });
+    histCitta.value = names.indexOf(current) !== -1 ? current : "";
+  }
+  function searchText(s){
+    return String(s || "").toLowerCase()
+      .normalize("NFD").replace(/[\u0300-\u036f]/g, "")
+      .replace(/\s+/g, " ").trim();
+  }
+  function filteredHistory(){
+    var q = searchText(histSearch ? histSearch.value : "");
+    var feel = histFeeling ? histFeeling.value : "";
+    var citta = histCitta ? histCitta.value : "";
+    var date = histDate ? histDate.value : "";
+    return historyRows.filter(function(u){
+      if(feel && vedanaOf(u.vedana || u.feeling) !== feel) return false;
+      if(citta && String(u.citta || "").trim() !== citta) return false;
+      if(date && localDateKey(new Date(u.created_at)) !== date) return false;
+      if(q){
+        var hay = searchText([u.thinking, u.doing, u.feeling, u.citta, u.citta_meaning,
+          u.vedana, u.process_note, cetasikasOf(u).join(" ")].join(" "));
+        if(hay.indexOf(q) === -1) return false;
+      }
+      return true;
+    });
+  }
+  function historyStatusText(){
+    if(!historyLoaded){
+      if(historyRows.length){
+        return historyFailed
+          ? "Showing my newest real updates below — my full history could not finish loading, and it will retry by itself. Tap any entry to see that moment above."
+          : "Showing my newest real updates while my full citta history loads…";
+      }
+      return feedChecked && !feedAvailable
+        ? "My real feed is unavailable right now, so my history cannot load. The process above is a simulated demonstration — not my real thinking. It will load by itself when the feed returns."
+        : "Loading my full citta history from my real feed…";
+    }
+    var base = historyRows.length.toLocaleString("en-IN") +
+      " real citta update" + (historyRows.length === 1 ? "" : "s") +
+      ", newest first. New cittas appear here automatically every 15 seconds — no reload. Tap any entry to see that moment in the visual above.";
+    if(!feedAvailable && feedChecked){
+      base += " Live check is failing right now, so this is my last loaded history; the visual above is a labelled simulated demonstration until the feed returns.";
+    }
+    return base;
+  }
+  function renderHistory(){
+    if(!histList) return;
+    populateCittaFilter();
+    histStatus.textContent = historyStatusText();
+    histCount.textContent = historyRows.length
+      ? historyRows.length.toLocaleString("en-IN") + " updates" + (historyLoaded ? "" : " · loading")
+      : (feedChecked && !feedAvailable ? "feed unavailable" : "loading…");
+    var rows = filteredHistory();
+    var visible = rows.slice(0, histShown);
+    var keepScroll = histList.scrollTop;
+    histList.innerHTML = "";
+    if(!visible.length){
+      histList.appendChild(mk("li", "hist-empty",
+        historyRows.length
+          ? "No citta in my history matches this search / filter. Clear the filters to see everything again."
+          : "My history will appear here as soon as my real feed answers."));
+    }
+    var newestKey = historyRows.length ? rowKey(historyRows[0]) : "";
+    visible.forEach(function(u){
+      var d = new Date(u.created_at);
+      var ved = vedanaOf(u.vedana || u.feeling);
+      var cets = cetasikasOf(u);
+      var li = mk("li", "hist-item vedana-" + ved);
+      var btn = mk("button", "hist-entry" +
+        (rowKey(u) === selectedKey ? " selected" : "") +
+        (rowKey(u) === newestKey ? " newest" : ""));
+      btn.type = "button";
+      btn.setAttribute("aria-label", "Show this citta from " +
+        d.toLocaleString([], {day:"numeric", month:"short", hour:"numeric", minute:"2-digit"}) +
+        " in the visual above");
+      var when = mk("span", "hist-when");
+      when.appendChild(mk("span", "",
+        d.toLocaleDateString([], {weekday:"short", day:"numeric", month:"short", year:"numeric"}) +
+        " · " + d.toLocaleTimeString([], {hour:"numeric", minute:"2-digit", second:"2-digit"})));
+      when.appendChild(mk("span", "ago", agoText(d)));
+      if(rowKey(u) === newestKey) when.appendChild(mk("span", "live-tag", "● Live · newest"));
+      if(rowKey(u) === selectedKey) when.appendChild(mk("span", "live-tag", "Showing above"));
+      btn.appendChild(when);
+      btn.appendChild(mk("span", "hist-citta", String(u.citta || "citta")));
+      if(u.citta_meaning) btn.appendChild(mk("span", "hist-meaning", String(u.citta_meaning)));
+      var rowsBox = mk("span", "hist-rows");
+      [["Thinking", u.thinking], ["Doing", u.doing], ["Feeling", u.feeling],
+       ["Process", u.process_note]].forEach(function(pair){
+        var r = mk("span", "hist-row");
+        r.appendChild(mk("span", "k", pair[0]));
+        r.appendChild(mk("span", "v", pair[1] ? String(pair[1]) : "—"));
+        rowsBox.appendChild(r);
+      });
+      btn.appendChild(rowsBox);
+      var meta = mk("span", "hist-meta");
+      meta.appendChild(mk("span", "", "vedanā · " + (u.vedana ? String(u.vedana) : ved)));
+      meta.appendChild(mk("span", "", cets.length + " cetasika" + (cets.length === 1 ? "" : "s")));
+      btn.appendChild(meta);
+      var cetLine = mk("span", "hist-cet");
+      cetLine.appendChild(mk("b", "", "Cetasikas: "));
+      cetLine.appendChild(document.createTextNode(
+        cets.length ? cets.join(" · ") : "not listed for this update"));
+      btn.appendChild(cetLine);
+      btn.addEventListener("click", function(){ pickRow(u, true); });
+      li.appendChild(btn);
+      histList.appendChild(li);
+    });
+    histList.scrollTop = keepScroll; /* a refresh never throws the reader back to the top */
+    histShowing.textContent = historyRows.length
+      ? "Showing " + visible.length.toLocaleString("en-IN") + " of " +
+        rows.length.toLocaleString("en-IN") + " matching · " +
+        historyRows.length.toLocaleString("en-IN") + " in history" +
+        (historyLoaded ? "" : " so far")
+      : "";
+    histMore.hidden = !(rows.length > histShown);
+    if(!histMore.hidden){
+      histMore.textContent = "Load more history (" +
+        (rows.length - histShown).toLocaleString("en-IN") + " more)";
+    }
+    syncHistoryUI();
+  }
+  function fetchHistory(){
+    if(!window.fetch || historyFetching) return Promise.resolve();
+    historyFetching = true;
+    var page = 0, collected = [];
+    function next(){
+      /* pages of 500, newest first, until the whole history is in
+         (capped at 5,000 rows so a huge history stays light) */
+      return fetchFeed(FEED_BASE + "&limit=500&offset=" + (page * 500)).then(function(rows){
+        collected = collected.concat(rows);
+        page++;
+        if(rows.length === 500 && page < 10) return next();
+        return collected;
+      });
+    }
+    return next().then(function(rows){
+      historyFetching = false;
+      if(!rows.length) throw new Error("empty history");
+      mergeHistory(rows);
+      historyLoaded = true;
+      historyFailed = false;
+      renderHistory();
+    }).catch(function(){
+      historyFetching = false;
+      historyFailed = true;
+      renderHistory();
+    });
+  }
+  [histSearch, histFeeling, histCitta, histDate].forEach(function(input){
+    if(!input) return;
+    input.addEventListener(input.tagName === "SELECT" ? "change" : "input", function(){
+      histShown = 30;
+      renderHistory();
+    });
+  });
+  if(histClear) histClear.addEventListener("click", function(){
+    histSearch.value = ""; histFeeling.value = "";
+    histCitta.value = ""; histDate.value = "";
+    histShown = 30;
+    renderHistory();
+  });
+  if(histMore) histMore.addEventListener("click", function(){
+    histShown += 30;
+    renderHistory();
+  });
+  if(histNewBtn) histNewBtn.addEventListener("click", goLive);
+  if(backLiveBtn) backLiveBtn.addEventListener("click", goLive);
+
   function feedFallback(){
-    if(feedMode){
+    var wasAvailable = feedAvailable;
+    feedChecked = true;
+    feedAvailable = false;
+    if(feedMode && !viewingHistory){
       feedMode = false;
       stream.className = "mind-stream";
-      streamTitle.textContent = "Simulated citta-vīthi stream — each moment arising, then falling away";
+      streamTitle.textContent = "Simulated citta-vīthi stream — each moment arising, then falling away (real feed unavailable)";
       stream.innerHTML = "";
-      show(); /* unreachable: the in-page process flows again */
+      show(); /* labelled simulated demonstration until the feed returns */
     }
+    if(wasAvailable || !historyRows.length) renderHistory();
+    syncHistoryUI();
   }
   function pollFeed(){
-    if(!window.fetch) return;
-    var opts = {cache:"no-store", headers:{
-      "apikey": FEED_KEY,
-      "Authorization": "Bearer " + FEED_KEY
-    }};
-    if(window.AbortController){
-      var ctl = new AbortController();
-      opts.signal = ctl.signal;
-      setTimeout(function(){ ctl.abort(); }, 10000);
-    }
-    fetch(FEED_URL, opts).then(function(r){
-      if(!r.ok) throw new Error("feed " + r.status);
-      return r.json();
-    }).then(function(rows){
-      if(!Array.isArray(rows)) throw new Error("bad feed");
-      rows = rows.filter(function(u){ return u && u.created_at; });
+    if(!window.fetch){ feedFallback(); return; }
+    fetchFeed(FEED_BASE + "&limit=20").then(function(rows){
       if(!rows.length) throw new Error("empty feed");
+      var wasAvailable = feedAvailable;
+      feedChecked = true;
+      feedAvailable = true;
+      lastPollOk = Date.now();
       lastRows = rows;
+      mergeHistory(rows);
+      if(!historyLoaded && !historyFetching) fetchHistory(); /* retry until the full history is in */
       var newest = rows[0];
-      var key = String(newest.created_at) + "|" + String(newest.thinking || "");
+      var key = rowKey(newest);
       if(key !== lastFeedKey){
-        /* a new real moment of mine: it takes over the panel */
+        /* a new real citta of mine just arrived */
         lastFeedKey = key;
-        feedMode = true;
-        renderFeedStream(rows);
-        showRow(newest, true);
-      } else if(feedMode){
-        renderFeedStream(rows); /* keep the "ago" times honest */
+        if(viewingHistory){
+          /* do not yank the past moment away — announce it instead;
+             it is already at the top of the history below */
+          newArrived = true;
+          renderFeedStream(rows);
+          renderHistory();
+        } else {
+          feedMode = true;
+          renderFeedStream(rows);
+          showRow(newest, true);
+          renderHistory();
+        }
+      } else {
+        if(!wasAvailable && !viewingHistory && !feedMode){
+          /* feed just came back after an outage: go live again */
+          feedMode = true;
+          renderFeedStream(rows);
+          showRow(newest, true);
+        }
+        if(!wasAvailable) renderHistory(); /* status flips back to live */
+        /* otherwise leave the history list exactly as the reader
+           left it — no rebuild, no scroll jump, every 15 seconds */
       }
-      /* same newest row + visitor tapped a state to explore:
-         leave them exploring until my next real update lands */
+      syncHistoryUI();
     }).catch(feedFallback);
   }
+  renderHistory();
   pollFeed();
+  fetchHistory();
   setInterval(pollFeed, 15000);
+  document.addEventListener("visibilitychange", function(){
+    if(!document.hidden) pollFeed(); /* catch up the moment you return */
+  });
 
   show();
   startTimer();
